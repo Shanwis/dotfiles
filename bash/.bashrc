@@ -68,3 +68,19 @@ homelab() {
 # Atuin history
 [ -f "$HOME/.atuin/bin/env" ] && . "$HOME/.atuin/bin/env"
 command -v atuin &>/dev/null && eval "$(atuin init bash)"
+
+# Vim in bash
+set -o vi
+
+# Readline configuration
+bind 'set show-mode-in-prompt on'
+bind 'set completion-ignore-case on'
+bind 'set show-all-if-ambiguous on'
+bind 'set menu-complete-display-prefix on'
+
+# Cursor shape: insert mode = beam, command mode = block
+bind 'set vi-ins-mode-string \1\e[6 q\2'
+bind 'set vi-cmd-mode-string \1\e[2 q\2'
+
+#Quality of life improvements
+bind 'set history-preserve-point on'
